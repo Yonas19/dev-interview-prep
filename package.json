@@ -1,0 +1,25 @@
+{
+  "name": "dev-interview-prep",
+  "version": "1.0.0",
+  "description": "AI-powered dev interview question generator",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "node-cron": "^3.0.3",
+    "openai": "^4.98.0",
+    "pdfkit": "^0.15.2",
+    "pg": "^8.14.1",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "type": "module"
+}
