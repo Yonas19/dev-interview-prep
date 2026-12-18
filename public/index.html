@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Interview Prep</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">D</span>
+        <div>
+          <strong>Dev Prep</strong>
+          <small>API Console</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="auth">Authentication</button>
+        <button class="nav-item" data-view="generate">Generate Questions</button>
+        <button class="nav-item" data-view="sets">My Question Sets</button>
+        <button class="nav-item" data-view="stats">LLM Cost Stats</button>
+      </nav>
+
+      <div class="session-card">
+        <span class="status-dot" id="authDot"></span>
+        <div>
+          <small>Session</small>
+          <strong id="sessionStatus">Signed out</strong>
+        </div>
+        <button id="logoutBtn" class="text-button" hidden>Logout</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DEV INTERVIEW PREP</p>
+          <h1 id="pageTitle">API Overview</h1>
+        </div>
+        <div class="health-pill"><span id="healthDot"></span><span id="healthText">Checking...</span></div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <h2>Everything this API can do</h2>
+            <p>Sign in, generate interview questions, save sets, download PDFs, and track practice activity.</p>
+          </div>
+          <button class="primary" id="checkHealthBtn">Check /health</button>
+        </div>
+        <div class="endpoint-grid" id="endpointGrid"></div>
+      </section>
+
+      <section class="view" id="auth">
+        <div class="split">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">POST /auth/signup</p><h2>Create account</h2></div></div>
+            <form id="signupForm" class="form">
+              <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+              <label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters"></label>
+              <button class="primary" type="submit">Sign up</button>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">POST /auth/login</p><h2>Log in</h2></div></div>
+            <form id="loginForm" class="form">
+              <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+              <label>Password<input type="password" name="password" required minlength="6" placeholder="Your password"></label>
+              <button class="primary" type="submit">Log in</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="generate">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">POST /questions/generate</p><h2>Generate a question set</h2></div></div>
+          <form id="generateForm" class="form inline-form">
+            <label>Topic<input name="topic" required minlength="2" maxlength="60" value="JavaScript"></label>
+            <label>Difficulty<select name="difficulty"><option>junior</option><option>mid</option><option>senior</option></select></label>
+            <label>Count<input name="count" type="number" min="1" max="20" value="10"></label>
+            <button class="primary" type="submit">Generate</button>
+          </form>
+        </article>
+        <article class="panel" id="generatedPanel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">RESULT</p><h2 id="generatedTitle">Generated questions</h2></div><span class="badge" id="cacheBadge"></span></div>
+          <div id="questionsList" class="questions-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="sets">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">GET /questions</p><h2>My question sets</h2></div><button class="secondary" id="refreshSetsBtn">Refresh</button></div>
+          <div id="setsList" class="sets-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="stats">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">GET /questions/stats/cost</p><h2>LLM cost log</h2></div><button class="secondary" id="refreshStatsBtn">Refresh</button></div>
+          <div id="statsGrid" class="stats-grid"></div>
+        </article>
+      </section>
+
+      <aside class="response-drawer" id="responseDrawer">
+        <button class="drawer-close" id="closeDrawer" aria-label="Close">×</button>
+        <p class="eyebrow">LAST API RESPONSE</p>
+        <div class="response-meta"><span id="responseMethod"></span><code id="responsePath"></code><strong id="responseStatus"></strong></div>
+        <pre id="responseBody"></pre>
+      </aside>
+      <div class="toast" id="toast"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

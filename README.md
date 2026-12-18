@@ -19,6 +19,7 @@ AI-powered interview question generator for developers. Pick a topic, pick a lev
 ## Stack
 
 - Node.js + Express 5
+- Vanilla HTML, CSS, and JavaScript frontend
 - Postgres (Supabase free tier)
 - Supabase Auth
 - OpenRouter (free tier — no credit card)
@@ -54,38 +55,42 @@ npm run seed
 npm start
 ```
 
+Open `http://localhost:3001` to use the browser-based API console. The
+frontend includes signup/login, question generation, saved question sets,
+PDF downloads, practice tracking, health checks, and LLM cost stats.
+
 ## API — 5-minute demo path
 
 ```bash
 # 1. Sign up
-curl -X POST http://localhost:3000/auth/signup \
+curl -X POST http://localhost:3001/auth/signup \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com","password":"secret123"}'
 
 # 2. Log in — copy the access_token
-curl -X POST http://localhost:3000/auth/login \
+curl -X POST http://localhost:3001/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com","password":"secret123"}'
 
 # 3. Generate questions (uses cache on repeat)
-curl -X POST http://localhost:3000/questions/generate \
+curl -X POST http://localhost:3001/questions/generate \
   -H "Authorization: Bearer <your-token>" \
   -H "Content-Type: application/json" \
   -d '{"topic":"JavaScript","difficulty":"junior","count":10}'
 
 # 4. Download PDF (open in browser or save)
-curl http://localhost:3000/questions/1/pdf \
+curl http://localhost:3001/questions/1/pdf \
   -H "Authorization: Bearer <your-token>" \
   --output questions.pdf
 
 # 5. Mark a question as practiced
-curl -X POST http://localhost:3000/questions/1/practice \
+curl -X POST http://localhost:3001/questions/1/practice \
   -H "Authorization: Bearer <your-token>" \
   -H "Content-Type: application/json" \
   -d '{"question_index":0}'
 
 # 6. View LLM cost log
-curl http://localhost:3000/questions/stats/cost \
+curl http://localhost:3001/questions/stats/cost \
   -H "Authorization: Bearer <your-token>"
 ```
 
